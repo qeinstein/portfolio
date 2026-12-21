@@ -29,16 +29,7 @@ That adapter shifts only the tokens where the base model is least certain. A sim
 
 At 1.7B, a simple baseline (rank-1 offline DPO) roughly ties our adapter on MATH-500: 53.2% against 52.4%. We haven't run it at 14B yet, so that is the first comparison this compute would pay for.
 
-## Evaluation Check (December 21)
-
-These scores are provisional. While checking our setup, we found that it was holding the RL-trained teacher back: our plain prompt didn't match the chat prompt it was trained with, and a 768-token limit cut off many of its answers. Fixing both raised the 7B teacher by 15.8 points (95% CI +12.8 to +19.0) on MATH training problems:
-
-| 7B teacher accuracy | 768 tokens | 4,096 tokens |
-|---|---:|---:|
-| Plain prompt | 67.8% | 73.4% |
-| Chat prompt | 72.3% | 83.5% |
-
-The same check on MATH-500 is running now. If it holds, we will rebuild the adapters with the chat prompt and re-run every comparison above under the corrected setup, with pass/fail criteria fixed in advance.
+> Evaluation note: During an internal audit of our harness, we caught a prompt-format and 768-token truncation bottleneck that under-measured the teacher baseline (fixing both lifted the 7B teacher by +15.8 pts on MATH training problems). Before scaling further, we will recompile the adapters and re-run all comparisons under matched chat prompts and 4,096-token limits, with a pre-registered go/no-go bar against base temperature sharpening, decode-time RAST, and rank-1 offline DPO.
 
 ## Compute Plan (~150 H100 Hours / ~250 A100 Hours)
 
