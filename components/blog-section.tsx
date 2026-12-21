@@ -3,7 +3,7 @@ import { mediumPosts } from "@/lib/blog-posts";
 export function BlogSection() {
   return <section id="blog" className="content-section blog-section" aria-labelledby="blog-title">
     <div className="section-heading">
-      <h2 id="blog-title">Blog and News</h2>
+      <h2 id="blog-title">Writing</h2>
     </div>
     <div id="blog-posts" className="blog-scroll" role="region" aria-label="Blog posts, scroll horizontally for more" tabIndex={0}>
       {mediumPosts.map(post => <article className="blog-entry" key={post.link}>

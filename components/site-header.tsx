@@ -1,6 +1,9 @@
 import { useEffect, useState } from "react";
+import { Link, useLocation } from "react-router-dom";
 
 export function SiteHeader() {
+  const { pathname } = useLocation();
+  const isHome = pathname === "/";
   const [dark, setDark] = useState(() => document.documentElement.dataset.theme === "dark");
 
   useEffect(() => {
@@ -29,9 +32,20 @@ export function SiteHeader() {
     <header className="site-header">
       <a className="skip-link" href="#main-content">Skip to content</a>
       <nav aria-label="Main navigation">
-        <a href="#biography">About</a>
-        <a href="#research">Research</a>
-        <a href="#publications">Publications</a>
+        {isHome ? (
+          <>
+            <a href="#biography">About</a>
+            <a href="#research">Research</a>
+            <a href="#publications">Publications</a>
+          </>
+        ) : (
+          <>
+            <Link to="/#biography">About</Link>
+            <Link to="/#research">Research</Link>
+            <Link to="/#publications">Publications</Link>
+          </>
+        )}
+        <Link to="/projects">Projects</Link>
       </nav>
       <button className="theme-toggle" type="button" onClick={toggleTheme}
         aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}

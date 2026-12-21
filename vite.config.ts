@@ -12,11 +12,10 @@ export default defineConfig({
   build: {
     rollupOptions: {
       output: {
-        // Split the framework and animation runtime into their own chunks so a
-        // content change doesn't invalidate them in visitors' caches.
+        // Split the framework into its own chunk so a content change doesn't
+        // invalidate it in visitors' caches.
         manualChunks: {
-          react: ["react", "react-dom", "react-router-dom"],
-          motion: ["framer-motion"]
+          react: ["react", "react-dom", "react-router-dom"]
         }
       }
     }

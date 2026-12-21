@@ -1,3 +1,5 @@
+import { Link } from "react-router-dom";
+
 import { BlogSection } from "@/components/blog-section";
 import { ResearchTopics } from "@/components/research-topics";
 import { academicProfile } from "@/lib/academic-profile";
@@ -44,9 +46,9 @@ function SocialLinks() {
 
 export function HomePage() {
   usePageMetadata({
-    title: `${portfolio.meta.name} | Quantum Computing & AI Research`,
+    title: `${portfolio.meta.name} | Machine Learning Research`,
     description:
-      "Toheeb Ogunade is a computer science undergraduate at the University of Lagos researching quantum computing and machine learning.",
+      "Toheeb Ogunade is a computer science undergraduate at the University of Lagos researching the foundations of machine learning.",
     pathname: "/"
   });
 
@@ -56,10 +58,10 @@ export function HomePage() {
         <div className="profile-heading">
           <figure className="portrait">
             <img
-              src="/toheeb-ogunade.png"
+              src="/toheeb-ogunade.webp"
               alt={portfolio.meta.name}
-              width={960}
-              height={1280}
+              width={720}
+              height={960}
               loading="eager"
               decoding="async"
             />
@@ -76,19 +78,16 @@ export function HomePage() {
 
         <section id="biography" className="bio-copy" aria-label="Biography">
           <p>
-            I'm an early-career researcher working at the intersection of
-            quantum computing and artificial intelligence, with particular
-            interests in quantum machine learning and quantum algorithms. I'm
-            interested in understanding how principles from quantum computing
-            can lead to new ways of learning, representing information, and
-            solving computational problems.
+            I'm an early-career researcher working on the foundations of machine
+            learning. I'm interested in how models learn, how they represent
+            information, and why they fail when they do, and in using that
+            understanding to build models that do more with less compute.
           </p>
           <p>
             My motivation is also personal. Growing up in Africa, I've seen how
             limited access to computing resources and research infrastructure can
             constrain scientific progress. I want to help make Africa a place
-            where fundamental advances in quantum computing are made, not just
-            adopted.
+            where fundamental advances in AI are made, not just adopted.
           </p>
           <p>
             I'm currently pursuing a B.S. in Computer Science at the{" "}
@@ -99,25 +98,35 @@ export function HomePage() {
             <a href="https://noxquantum.com" target="_blank" rel="noreferrer">
               NoxQuantum
             </a>
-            , where we're researching new algorithms to make large AI models more
-            computationally efficient.
+            , where we help companies own small, specialized AI models that run on
+            infrastructure they control.
           </p>
           <p>
-            My recent research investigated how quantum-inspired representations
-            affect classical machine learning. I compared amplitude, angle, and
-            basis encodings against matched classical methods across ten
-            datasets, examining both predictive performance and the underlying
-            geometry of each representation. The findings showed that these
-            encodings do not inherently offer an advantage, and helped me
-            understand how the structure imposed by a representation can
-            influence what a model learns.
+            So far, I've studied why language models lose accuracy when their
+            context fills with related but irrelevant information. I've also
+            tested, across 15 African languages, whether a model's internal
+            representations can tell us when it needs more computation, and
+            compared quantum-inspired encodings with classical methods.
+          </p>
+          <p>
+            I build things too, including{" "}
+            <a href="https://github.com/qeinstein/velarix" target="_blank" rel="noreferrer">
+              Velarix
+            </a>
+            , a reasoning engine that makes AI agents' decisions traceable, and
+            an{" "}
+            <a href="https://github.com/qeinstein/TurboQuant" target="_blank" rel="noreferrer">
+              implementation of TurboQuant
+            </a>
+            , a method for compressing language model memory. You can see more on
+            my <Link to="/projects">projects page</Link>.
           </p>
           <p>
             Outside research, I enjoy football, mathematics, driving, nature,
             and poetry. My interest in mathematics once took me to the state
             Mathematics Olympiad. I dream of making discoveries worthy of a
             Turing Award or Nobel Prize, and helping Africa play a defining role
-            in the quantum era.
+            in the future of AI.
           </p>
         </section>
       </section>
@@ -151,8 +160,7 @@ export function HomePage() {
         <div className="publication-list">
           {portfolio.publications.map((publication) => {
             const paper = publication.journal.startsWith("arXiv");
-            const preview = "preview" in publication ? publication.preview : undefined;
-            const pdf = "pdfLink" in publication ? publication.pdfLink : undefined;
+            const { preview, pdfLink: pdf } = publication;
             return (
               <article className={`publication ${paper ? "paper" : "essay"}`} key={publication.link}>
                 {preview && <a className={`paper-preview ${paper ? "" : "medium-preview"}`} href={pdf || publication.link} target="_blank" rel="noreferrer" aria-label={`Read ${paper ? "PDF" : "essay"}: ${publication.title}`}>
@@ -173,7 +181,7 @@ export function HomePage() {
                   <div className="publication-links">
                     <a href={publication.link} target="_blank" rel="noreferrer">{paper ? "arXiv ↗" : "Read essay ↗"}</a>
                     {pdf && <a href={pdf} target="_blank" rel="noreferrer">PDF ↗</a>}
-                    {"codeLink" in publication && publication.codeLink && <a href={publication.codeLink} target="_blank" rel="noreferrer">Code ↗</a>}
+                    {publication.codeLink && <a href={publication.codeLink} target="_blank" rel="noreferrer">Code ↗</a>}
                   </div>
                 </div>
               </article>

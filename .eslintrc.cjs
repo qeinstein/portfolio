@@ -11,7 +11,7 @@ module.exports = {
     "eslint:recommended",
     "plugin:@typescript-eslint/recommended",
   ],
-  ignorePatterns: ["dist", "node_modules", "generated"],
+  ignorePatterns: ["dist", "node_modules"],
   overrides: [
     {
       files: ["tests/**/*.ts"],

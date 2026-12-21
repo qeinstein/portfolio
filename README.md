@@ -14,9 +14,11 @@ Open the Network URL printed by Vite. `npm run build` creates the production sit
 - `src/pages/home-page.tsx`: biography and section layout.
 - `lib/academic-profile.ts`: education and the three research pill descriptions.
 - `lib/blog-posts.ts`: Medium blog titles, dates, links, and local cover illustrations.
-- `lib/portfolio-data.ts`: name, tagline, contact profiles, and publication details.
+- `lib/portfolio-data.ts`: name, tagline, contact profiles, publications, projects, and experience.
+- `src/pages/projects-page.tsx`: the `/projects` page layout.
+- `content/notes/` and `lib/notes.ts`: research notes served at `/notes/<slug>`.
 - `public/publications/`: first-page previews rendered from the two arXiv PDFs.
-- `public/toheeb-ogunade.png`: portrait. Framing is controlled by `.portrait img` in `src/styles.css`.
+- `public/toheeb-ogunade.webp`: portrait. Framing is controlled by `.portrait img` in `src/styles.css`.
 - `src/styles.css`: typography, spacing, beige/dark theme variables, selection color, and link animation.
 
 The theme follows the system preference until the visitor chooses a mode, then saves their choice locally. Selected text uses the same purple text color with a transparent background in both modes.

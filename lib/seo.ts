@@ -5,6 +5,7 @@ type PageMetadata = {
   description: string;
   pathname: string;
   type?: "website" | "article";
+  robots?: string;
 };
 
 function ensureMeta(selector: string, attributes: Record<string, string>) {
@@ -37,7 +38,8 @@ export function usePageMetadata({
   title,
   description,
   pathname,
-  type = "website"
+  type = "website",
+  robots
 }: PageMetadata) {
   useEffect(() => {
     document.title = title;
@@ -76,5 +78,17 @@ export function usePageMetadata({
       rel: "canonical",
       href: url
     });
-  }, [description, pathname, title, type]);
+
+    const existingRobots = document.head.querySelector<HTMLMetaElement>(
+      'meta[name="robots"]'
+    );
+    if (robots) {
+      ensureMeta('meta[name="robots"]', {
+        name: "robots",
+        content: robots
+      });
+    } else {
+      existingRobots?.remove();
+    }
+  }, [description, pathname, robots, title, type]);
 }
