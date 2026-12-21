@@ -27,6 +27,8 @@ In preliminary 3-seed runs porting RLVR gains from Qwen2.5-14B (SimpleRL) to Qwe
 
 That adapter shifts only the tokens where the base model is least certain. A simpler version that shifts every token scores about the same (62.2% on MATH-500, 35.8% on OlympiadBench) and compiles in about 4 minutes, so it is now our default.
 
+At 1.7B, a simple baseline (rank-1 offline DPO) roughly ties our adapter on MATH-500: 53.2% against 52.4%. We haven't run it at 14B yet, so that is the first comparison this compute would pay for.
+
 ## Evaluation Check (December 21)
 
 These scores are provisional. While checking our setup, we found that it was holding the RL-trained teacher back: our plain prompt didn't match the chat prompt it was trained with, and a 768-token limit cut off many of its answers. Fixing both raised the 7B teacher by 15.8 points (95% CI +12.8 to +19.0) on MATH training problems:
