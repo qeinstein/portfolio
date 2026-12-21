@@ -1,3 +1,5 @@
+import type { ProjectArtId } from "@/components/project-art";
+
 export type Publication = {
   title: string;
   authors: string;
@@ -11,12 +13,13 @@ export type Publication = {
 };
 
 export type Project = {
+  id: ProjectArtId;
   title: string;
-  kind: string;
+  tagline: string;
   language: string;
   repo: string;
   links?: { label: string; href: string }[];
-  summary: string;
+  detail: string;
 };
 
 export type Experience = {
@@ -61,41 +64,46 @@ const publications: Publication[] = [
 
 const projects: Project[] = [
   {
+    id: "velarix",
     title: "Velarix",
-    kind: "AI agents",
+    tagline: "Keeps an AI agent's decisions tied to the facts behind them",
     language: "Go",
     repo: "https://github.com/qeinstein/velarix",
-    summary: "A reasoning engine that keeps an AI agent's decisions tied to the facts behind them. When a fact changes, Velarix withdraws the conclusions that depended on it and blocks actions based on them, and it can show why any decision was made."
+    detail: "If a fact changes, Velarix withdraws every conclusion that depended on it and blocks the actions that would have followed. Any decision can be traced back to its reasons, and the core checks don't rely on a language model."
   },
   {
+    id: "long-context",
+    title: "Long Context vs. Search",
+    tagline: "When does a model need to read everything at once?",
+    language: "Python",
+    repo: "https://github.com/qeinstein/context-wsp",
+    detail: "I hid 10 small programs in a 571,000-token codebase, written in a language I made up, and asked a model to rebuild them. Reading it all clearly beat searching, because search couldn't find all the pieces. Given only the right files, the model got nearly every operation right."
+  },
+  {
+    id: "turboquant",
     title: "TurboQuant",
-    kind: "Model compression",
+    tagline: "Shrinks the memory a language model uses for its context",
     language: "Python",
     repo: "https://github.com/qeinstein/TurboQuant",
     links: [{ label: "Follow-up study", href: "https://github.com/qeinstein/turbo-exp" }],
-    summary: "An implementation of the TurboQuant paper, which shrinks the memory a language model uses to keep track of its context, by about 4.7 times in my setup. In a follow-up study, I tested whether spending more of that memory on error correction pays off, and found that it doesn't."
+    detail: "My implementation of the TurboQuant paper. In a follow-up study, I tested whether spending more of that memory on error correction pays off. It doesn't: the same space is better spent storing the original values more precisely."
   },
   {
-    title: "Long Context vs. Search",
-    kind: "Language model evaluation",
-    language: "Python",
-    repo: "https://github.com/qeinstein/context-wsp",
-    summary: "When does a model need to read everything at once? I hid 10 small programs in a 571,000-token codebase written in a language I made up, then asked a model to rebuild them. Reading the whole codebase got 68% of the operations right. The best search method I built got 38%."
-  },
-  {
+    id: "fluxxdraw",
     title: "FluxxDraw",
-    kind: "Web app",
+    tagline: "A shared whiteboard where you can draw a diagram or type it",
     language: "TypeScript",
     repo: "https://github.com/qeinstein/fluxxdraw",
     links: [{ label: "Website", href: "https://fluxxdraw.cv" }],
-    summary: "A collaborative whiteboard that needs no account. Drawings are saved as files on your own computer with their full version history, and you can edit a diagram as text or on the canvas while the two stay in sync."
+    detail: "The text and the drawing stay in sync, and it needs no account. Each drawing is a file on your own computer that carries its full version history, and even an exported image can be opened and edited again."
   },
   {
+    id: "mem-queue",
     title: "mem-queue",
-    kind: "Systems",
+    tagline: "Helps Go services absorb sudden bursts of traffic",
     language: "Go",
     repo: "https://github.com/qeinstein/mem-queue",
-    summary: "A lock-free, in-memory queue that helps Go services absorb sudden bursts of traffic. Its memory use is fixed, and you choose what happens when it fills up: reject new work, drop the oldest, or wait."
+    detail: "A lock-free, in-memory queue. Its memory is set aside up front, so a burst can't make it grow. You choose what happens when it fills up: reject new work, drop the oldest, or wait."
   }
 ];
 
