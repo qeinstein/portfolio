@@ -42,6 +42,6 @@ To complete the controlled baselines, rank sweeps, and cross-family validation a
 | Converged online RL reference | A properly trained online GRPO baseline on the target base model (replacing short proxy runs) across MATH-500, OlympiadBench, AIME, and MMLU/ARC retention benchmarks. | ~70 |
 | Total | Full ablations & multi-seed validation (ICML 2027) | ~150 |
 
-(Equivalent to roughly 250 A100 hours.)
+*(Equivalent to roughly 250 A100 hours.)*
 
-The implementation repository is currently private ahead of submission. Happy to share fuller ablations or walk through the setup and results directly.
+*The implementation repository is currently private ahead of submission. Happy to share fuller ablations or walk through the setup and results directly.*

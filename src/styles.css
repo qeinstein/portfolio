@@ -229,6 +229,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--link); outline-
    rules above; only what the home page has no equivalent for lives here. */
 .note-prose blockquote { margin-inline: 0; margin-bottom: 0; }
 .note-prose strong { color: var(--ink); font-weight: 500; }
+.note-prose em { color: var(--muted); }
 .note-prose ul, .note-prose ol { margin: 17px 0 0; padding-left: 20px; }
 .note-prose ul { list-style: disc; }
 .note-prose ol { list-style: decimal; }
