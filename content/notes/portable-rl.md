@@ -27,7 +27,7 @@ In preliminary 3-seed runs porting RLVR gains from Qwen2.5-14B (SimpleRL) to Qwe
 
 That adapter shifts only the tokens where the base model is least certain. A simpler version that shifts every token scores about the same (62.2% on MATH-500, 35.8% on OlympiadBench) and compiles in about 4 minutes, so it is now our default.
 
-At 1.7B, with the fixed setup, our adapter lifts the base model from 65.8% to 74.6% on 300 held-out MATH training problems. Rank-1 offline DPO does the same (74.7%). Training on 1,024 prompts instead of 256 takes ours to 78.0% in a first single-seed run. DPO and SFT are now being tested with the same prompts.
+At 1.7B, with the fixed setup and the same 1,024 prompts for every method, our adapter lifts the base model from 65.8% to 78.0% on 300 held-out MATH training problems. Rank-1 SFT reaches 76.4% and rank-1 offline DPO 74.3%. This is one seed, and our lead is still within the margin of error.
 
 > Evaluation note: The table above uses our first test setup, which cut answers off at 768 tokens and used the wrong prompt format. Fixing it raises scores: the 7B teacher goes from 57.6% to 76.4% on MATH-500, and plain Qwen3-14B reaches 66.5%, above our adapter's old score. We haven't rerun the 14B adapter yet, so its gain may change. That rerun comes first.
 
