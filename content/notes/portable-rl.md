@@ -27,9 +27,9 @@ In preliminary 3-seed runs porting RLVR gains from Qwen2.5-14B (SimpleRL) to Qwe
 
 That adapter shifts only the tokens where the base model is least certain. A simpler version that shifts every token scores about the same (62.2% on MATH-500, 35.8% on OlympiadBench) and compiles in about 4 minutes, so it is now our default.
 
-At 1.7B, a simple baseline (rank-1 offline DPO) roughly ties our adapter on MATH-500: 53.2% against 52.4%. We haven't run it at 14B yet, so that is the first comparison this compute would pay for.
+At 1.7B, with the fixed setup, our adapter lifts the base model from 65.8% to 74.6% on 300 held-out MATH training problems. Rank-1 offline DPO does the same (74.7%). Training on 1,024 prompts instead of 256 takes ours to 78.0% in a first single-seed run. DPO and SFT are now being tested with the same prompts.
 
-> Evaluation note: During an internal audit of our harness, we caught a prompt-format and 768-token truncation bottleneck that under-measured the teacher baseline (fixing both lifted the 7B teacher by +15.8 pts on MATH training problems). Before scaling further, we will recompile the adapters and re-run all comparisons under matched chat prompts and 4,096-token limits, with a pre-registered go/no-go bar against base temperature sharpening, decode-time RAST, and rank-1 offline DPO.
+> Evaluation note: The table above uses our first test setup, which cut answers off at 768 tokens and used the wrong prompt format. Fixing it raises scores: the 7B teacher goes from 57.6% to 76.4% on MATH-500, and plain Qwen3-14B reaches 66.5%, above our adapter's old score. We haven't rerun the 14B adapter yet, so its gain may change. That rerun comes first.
 
 ## Compute Plan (~150 H100 Hours / ~250 A100 Hours)
 
