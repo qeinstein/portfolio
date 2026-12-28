@@ -68,9 +68,6 @@ export function HomePage() {
           </figure>
           <div className="identity">
             <h1 id="page-title">{portfolio.meta.name}</h1>
-            <p className="role-line">
-              Co-founder and CEO @ <a href="https://noxquantum.com" target="_blank" rel="noreferrer">NoxQuantum</a>
-            </p>
             <p className="tagline">{portfolio.meta.titles}.</p>
             <SocialLinks />
           </div>
@@ -93,13 +90,8 @@ export function HomePage() {
             I'm currently pursuing a B.S. in Computer Science at the{" "}
             <a href="https://unilag.edu.ng/" target="_blank" rel="noreferrer">
               University of Lagos
-            </a>{" "}
-            and am the co-founder and CEO of{" "}
-            <a href="https://noxquantum.com" target="_blank" rel="noreferrer">
-              NoxQuantum
             </a>
-            , where we help companies own small, specialized AI models that run on
-            infrastructure they control.
+            .
           </p>
           <p>
             So far, I've studied why language models lose accuracy when their
